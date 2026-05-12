@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:projectapp/constant/colours.dart';
-import 'package:projectapp/screen/nabbar.dart';
+import 'package:projectapp/screen/navbar.dart';
 
 class SubmitedToFriend extends StatefulWidget {
   final String amountbank;
@@ -198,7 +198,7 @@ class _SubmitedToFriendState extends State<SubmitedToFriend> {
             const SizedBox(height: 15),
             ElevatedButton(
               onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context)=>Nabbar()));
+                Navigator.push(context, MaterialPageRoute(builder: (context)=>Navbar()));
               },
               child: const Text('Back to Home', style: TextStyle(color: btntxt)),
               style: ElevatedButton.styleFrom(
