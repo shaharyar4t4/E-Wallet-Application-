@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:projectapp/constant/colours.dart';
+import 'package:projectapp/screen/exchange.dart';
 import 'package:projectapp/screen/home.dart';
 
-class Nabbar extends StatefulWidget {
-  const Nabbar({super.key});
+class Navbar extends StatefulWidget {
+  const Navbar({super.key});
 
   @override
-  State<Nabbar> createState() => _NabbarState();
+  State<Navbar> createState() => _NavbarState();
 }
 
-class _NabbarState extends State<Nabbar> {
+class _NavbarState extends State<Navbar> {
 
   int currentvalue =0;
   @override
@@ -25,10 +26,10 @@ class _NabbarState extends State<Nabbar> {
         },
         selectedItemColor: btntxt,
         unselectedItemColor: Colors.grey,
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.compare_arrows),label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.reorder),label: "Report"),
-          BottomNavigationBarItem(icon: Icon(Icons.qr_code),label: "QR Code"),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home),label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.compare_arrows),label: "Exchange"),
+          BottomNavigationBarItem(icon: Icon(Icons.trending_up_sharp),label: "Live Chart"),
           BottomNavigationBarItem(icon: Icon(Icons.history),label: "History"),
           BottomNavigationBarItem(icon: Icon(Icons.person),label: "Profile"),
         ],
@@ -38,15 +39,13 @@ class _NabbarState extends State<Nabbar> {
 
   getCurrentView() {
     if(currentvalue  == 0){
-      return Home();
+      return const Home();
     }else if(currentvalue  == 1){
-      // return chatVeiw();
+      return const Exchange();
     } else if(currentvalue  == 2){
       // return Signup();
     } else {
-      return Container(
-        child: Center(child: Text("No Fav", style: TextStyle(fontSize: 20),)),
-      );
+      return const Center(child: Text("No Fav", style: TextStyle(fontSize: 20),));
     }
 
   }

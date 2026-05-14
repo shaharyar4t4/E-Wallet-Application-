@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:projectapp/constant/colours.dart';
 import 'package:intl/intl.dart';
-import 'package:projectapp/screen/nabbar.dart';
+
+import '../screen/navbar.dart';
 
 class SubmitedSlip extends StatefulWidget {
   final String amount; // Declare the 'amount' variable
@@ -201,7 +202,7 @@ class _SubmitedSlipState extends State<SubmitedSlip> {
             const SizedBox(height: 15),
             ElevatedButton(
               onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context)=>Nabbar()));
+                Navigator.push(context, MaterialPageRoute(builder: (context)=>Navbar()));
               },
               child: const Text('Back to Home', style: TextStyle(color: btntxt)),
               style: ElevatedButton.styleFrom(
