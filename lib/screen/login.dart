@@ -35,8 +35,8 @@ class _LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<_LoginView> {
-  final TextEditingController email = TextEditingController();
-  final TextEditingController pass = TextEditingController();
+  final TextEditingController email = TextEditingController(text: "user1@test.com");
+  final TextEditingController pass = TextEditingController(text: "password123");
   bool _obscurePassword = true;
 
   @override

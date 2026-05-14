@@ -49,7 +49,6 @@ class _ExchangeView extends StatefulWidget {
 }
 
 class _ExchangeViewState extends State<_ExchangeView> {
-  static const Color _orange = btntxt;
 
   final TextEditingController _sourceCtrl = TextEditingController();
   final TextEditingController _destCtrl = TextEditingController();
@@ -188,24 +187,52 @@ class _ExchangeViewState extends State<_ExchangeView> {
                             const SizedBox(height: 16),
                             _RateRow(state: state),
                             const SizedBox(height: 24),
-                            SizedBox(
-                              height: 52,
-                              child: ElevatedButton(
-                                onPressed: _onExchangePressed,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: _orange,
-                                  foregroundColor: Colors.white,
-                                  elevation: 0,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  textStyle: const TextStyle(
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.w600,
+                            Row(
+                              spacing: 20,
+                              children: [
+                                Expanded(
+                                  child: SizedBox(
+                                    height: 52,
+                                    child: ElevatedButton(
+                                      onPressed: _onExchangePressed,
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: btntxt,
+                                        foregroundColor: Colors.white,
+                                        elevation: 0,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        textStyle: const TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      child: const Text('Exchange'),
+                                    ),
                                   ),
                                 ),
-                                child: const Text('Exchange'),
-                              ),
+                                Expanded(
+                                  child: SizedBox(
+                                    height: 52,
+                                    child: ElevatedButton(
+                                      onPressed: _onExchangePressed,
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: mutedColor,
+                                        foregroundColor: Colors.black,
+                                        elevation: 0,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        textStyle: const TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      child: const Text('Notify Price Alert'),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
